@@ -1,0 +1,59 @@
+module ladder_advanced begin
+  func statusCheck(code: int): void begin
+    ladder_condition (code) begin
+      check 200 : begin
+        say("Status OK");
+      end
+      check 404 : begin
+        say("Not Found");
+      end
+      check 500 : begin
+        say("Server Error");
+      end
+      check 403 : begin
+        say("Forbidden");
+      end
+      alternate : begin
+        say("Unknown Status");
+      end
+    end
+  end
+
+  let value : dec <- 2.5;
+  ladder_condition (value) begin
+    check 1.0 : begin
+      say("Low Value");
+    end
+    check 2.5 : begin
+      say("Medium Value");
+    end
+    check 5.0 : begin
+      say("High Value");
+    end
+    alternate : begin
+      say("Mixed Value");
+    end
+  end
+
+  let x : int <- 10;
+  let y : int <- 20;
+
+  ladder_condition (x + y) begin
+    check 30 : begin
+      say("Sum is 30");
+    end
+    check 40 : begin
+      say("Sum is 40");
+    end
+    check 50 : begin
+      say("Sum is 50");
+    end
+    alternate : begin
+      say("Different sum");
+    end
+  end
+
+  statusCheck(200);
+  statusCheck(404);
+  statusCheck(999);
+end

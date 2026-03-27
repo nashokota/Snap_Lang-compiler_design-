@@ -1,0 +1,36 @@
+module while_demo begin
+  func countdown(n: int): void begin
+    let count : int <- n;
+    while (count > 0) begin
+      say("count:", count);
+      count <- count - 1;
+    end
+    say("blastoff");
+  end
+
+  let sum : int <- 0;
+  let i : int <- 0;
+
+  // Sum numbers 1 to 5
+  i <- 1;
+  while (i <= 5) begin
+    sum <- sum + i;
+    i <- i + 1;
+  end
+  say("sum 1-5:", sum);
+
+  // Call void function with while logic
+  countdown(3);
+
+  // Nested while
+  let x : int <- 2;
+  let y : int <- 0;
+  while (x > 0) begin
+    y <- 0;
+    while (y < 3) begin
+      say("x:", x, "y:", y);
+      y <- y + 1;
+    end
+    x <- x - 1;
+  end
+end

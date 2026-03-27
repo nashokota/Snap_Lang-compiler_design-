@@ -1,0 +1,42 @@
+module ladder_demo begin
+  func describeDay(day: int): void begin
+    ladder_condition (day) begin
+      check 1 : begin
+        say("Monday");
+      end
+      check 2 : begin
+        say("Tuesday");
+      end
+      check 3 : begin
+        say("Wednesday");
+      end
+      check 7 : begin
+        say("Sunday");
+      end
+      alternate : begin
+        say("Other day");
+      end
+    end
+  end
+
+  let choice : int <- 3;
+  describeDay(choice);
+  describeDay(5);
+  describeDay(7);
+
+  let grade : int <- 85;
+  ladder_condition (grade) begin
+    check 90 : begin
+      say("Grade A");
+    end
+    check 80 : begin
+      say("Grade B");
+    end
+    check 70 : begin
+      say("Grade C");
+    end
+    alternate : begin
+      say("Below C");
+    end
+  end
+end

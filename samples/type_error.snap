@@ -1,0 +1,15 @@
+module bad begin
+  let a : int <- 10;
+  let textv : text <- "hi";
+  let flagv : flag <- yes;
+
+  a <- textv;        // invalid assignment
+  if (a) begin       // invalid condition (int instead of flag)
+    say(a);
+  end else begin
+    say("fallback");
+  end
+
+  flagv <- a + 2;    // invalid assignment
+  return a;
+end

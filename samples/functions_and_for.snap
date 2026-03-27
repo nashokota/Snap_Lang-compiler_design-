@@ -1,0 +1,17 @@
+module features begin
+  func mulAdd(a: int, b: int, c: int): int begin
+    let result : int <- a * b;
+    result <- result + c;
+    return result;
+  end
+
+  let total : int <- 0;
+  let k : int <- 1;
+
+  for k from 1 to 4 begin
+    total <- mulAdd(total, 1, k);
+  end
+
+  say("total", total);
+end
+

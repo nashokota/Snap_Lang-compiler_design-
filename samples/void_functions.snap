@@ -1,0 +1,19 @@
+module void_demo begin
+  func logPair(a: int, b: int): void begin
+    say("pair", a, b);
+  end
+
+  func maybeStop(done: flag): void begin
+    if (done == no) begin
+      say("still running");
+      return;
+    end
+  end
+
+  let x : int <- 4;
+  let y : int <- 7;
+  let done : flag <- no;
+
+  logPair(x, y);
+  maybeStop(done);
+end

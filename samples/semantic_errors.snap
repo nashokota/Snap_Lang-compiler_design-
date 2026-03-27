@@ -1,0 +1,12 @@
+module sema_bad begin
+  func add2(a: int, b: int): int begin
+    return a + b;
+  end
+
+  let x : int <- 10;
+  let x : dec <- 2.0;       // redeclared identifier
+  y <- 3;                   // undeclared identifier
+  x <- add2("bad", 1);      // function argument type mismatch
+  x <- add2(1);             // function argument count mismatch
+end
+

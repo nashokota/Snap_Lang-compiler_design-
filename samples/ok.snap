@@ -1,0 +1,31 @@
+module demo begin
+  func add(a: int, b: int): int begin
+    return a + b;
+  end
+
+  let x : int <- 5;
+  let y : dec <- 2.5;
+  let done : flag <- no;
+  let msg : text <- "hello snap";
+  let i : int <- 0;
+
+  x += 3;
+  y <- y + x;
+  x <- add(x, 2);
+  say(x, y, msg);
+
+  if (x > 2) begin
+    say("x is big");
+  end else begin
+    say("x is small");
+  end
+
+  while (done == no) begin
+    say("looping");
+    done <- yes;
+  end
+
+  for i from 1 to 3 begin
+    say(i);
+  end
+end

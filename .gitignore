@@ -1,0 +1,32 @@
+# Generated files
+*.o
+*.a
+*.exe
+*.tab.c
+*.tab.h
+lex.yy.c
+lex.yy.h
+
+# Build artifacts
+parser.tab.*
+lex.yy.*
+
+# Directory-specific artifacts
+samples/*.snap.out
+
+# System files
+.DS_Store
+Thumbs.db
+
+# IDE/Editor files
+.vscode/
+*.swp
+*.swo
+*~
+.idea/
+
+# Temporary/unnecessary files
+task.l
+task.l.txt
+test.snap
+a.exe
