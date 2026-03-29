@@ -1,0 +1,9 @@
+module showcase_sem_assign begin
+  let a : int <- 10;
+  let msg : text <- "oops";
+  let flagv : flag <- no;
+
+  a <- msg;          // type mismatch
+  flagv <- a + 1;    // type mismatch
+  say(a, flagv);
+end

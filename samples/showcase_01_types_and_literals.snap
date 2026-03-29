@@ -1,0 +1,13 @@
+module showcase_types begin
+  let i : int <- 42;
+  let d : dec <- 3.1415;
+  let f : flag <- yes;
+  let t : text <- "snaplang";
+  let g : glyph <- 'Z';
+
+  say("int", i);
+  say("dec", d);
+  say("flag", f);
+  say("text", t);
+  say("glyph", g);
+end

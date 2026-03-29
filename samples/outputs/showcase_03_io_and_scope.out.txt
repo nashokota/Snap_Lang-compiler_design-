@@ -1,0 +1,28 @@
+Parse and semantic checks succeeded.
+
+=== ABSTRACT SYNTAX TREE ===
+Program(showcase_io_scope)
+  VarDeclInit(x)
+    Type(int)
+    IntLiteral(5)
+  VarDeclInit(y)
+    Type(int)
+    IntLiteral(0)
+  Scan
+    Identifier(y)
+  Say
+    StringLiteral("before")
+    Identifier(x)
+    Identifier(y)
+  Block
+    VarDeclInit(x)
+      Type(int)
+      IntLiteral(99)
+    Say
+      StringLiteral("inner")
+      Identifier(x)
+  Say
+    StringLiteral("after")
+    Identifier(x)
+    Identifier(y)
+

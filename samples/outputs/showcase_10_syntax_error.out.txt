@@ -1,0 +1,12 @@
+snapc.exe : [parse] line 3: syntax error, unexpected SAY
+At line:1 char:349
++ ... r ("$base.out.txt"); $output = & .\snapc.exe 
+$_.FullName 2>&1 | Out-S ...
++                                    
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([parse] line 
+    3:... unexpected SAY:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Compilation failed.
+

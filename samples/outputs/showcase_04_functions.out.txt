@@ -1,0 +1,35 @@
+Parse and semantic checks succeeded.
+
+=== ABSTRACT SYNTAX TREE ===
+Program(showcase_functions)
+  Function(square)
+    Params
+      Param(n)
+        Type(int)
+    ReturnType(int)
+    Block
+      Return
+        BinaryOp(*)
+          Identifier(n)
+          Identifier(n)
+  Function(printTag)
+    Params
+      Param(msg)
+        Type(text)
+    ReturnType(void)
+    Block
+      Say
+        StringLiteral("tag")
+        Identifier(msg)
+      Return
+  VarDeclInit(value)
+    Type(int)
+    Call(square)
+      IntLiteral(7)
+  CallStmt
+    Call(printTag)
+      StringLiteral("ready")
+  Say
+    StringLiteral("value")
+    Identifier(value)
+

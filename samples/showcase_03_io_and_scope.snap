@@ -1,0 +1,14 @@
+module showcase_io_scope begin
+  let x : int <- 5;
+  let y : int <- 0;
+
+  scan(y);
+  say("before", x, y);
+
+  begin
+    let x : int <- 99;
+    say("inner", x);
+  end
+
+  say("after", x, y);
+end

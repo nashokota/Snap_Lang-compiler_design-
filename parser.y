@@ -43,10 +43,12 @@ static void free_expr(ExprValue e) {
     }
 }
 
+// helper to check if a type is numeric (int or dec), used for semantic checks in for loops and ladder conditions
 static int is_numeric(Type t) {
     return t == TYPE_INT || t == TYPE_DEC;
 }
 
+//ast construction helpers that also handle semantic checks and memory management for expressions
 static ExprValue make_binary_expr(const char *op, ExprValue a, ExprValue b, Type rt) {
     AstNode *n = ast_new("BinaryOp", op);
     ast_add_child(n, a.node);
@@ -130,6 +132,8 @@ static int ladder_sp = 0;
 %token <dval> DEC_LIT
 %token <cval> CHAR_LIT
 
+//type of semantic value each grammar symbol produces
+
 %type <type> type_spec value_type_spec
 %type <expr> expr func_call
 %type <plist> opt_param_defs param_defs param_def
@@ -140,7 +144,7 @@ static int ladder_sp = 0;
 %type <node> io_stmt print_args read_args if_stmt else_opt while_stmt
 %type <node> for_stmt ladder_condition_stmt ladder_cases ladder_case ladder_alternate_opt
 
-%left OR
+%left OR    // lowest precedence, left-associative
 %left AND
 %left EQ NEQ
 %left LT LE GT GE
@@ -154,9 +158,9 @@ static int ladder_sp = 0;
 program
     : MODULE ID BEGIN_K
       {
-          sema_enter_scope();
+          sema_enter_scope(); // global scope for module-level declarations and functions
       }
-      top_list END_K
+      top_list END_K    //  → many items (functions, statements, etc.)
       {
           AstNode *root = ast_new("Program", $2);
           sema_exit_scope();
@@ -176,7 +180,7 @@ program
 top_list
     : top_list top_item
       {
-          $$ = ast_append_sibling($1, $2);
+          $$ = ast_append_sibling($1, $2);      //  Add items as siblings in AST
       }
     | /* empty */
       {
@@ -191,14 +195,14 @@ top_item
     ;
 
 function_def
-    : FUNC ID LPAREN opt_param_defs RPAREN COLON type_spec
+    : FUNC ID LPAREN opt_param_defs RPAREN COLON type_spec      // → func add(a:int, b:int): int
       {
           int i;
-          sema_declare_func($2, $7, $4.count, $4.types, yylineno);
+          sema_declare_func($2, $7, $4.count, $4.types, yylineno);      // Store function info (name, return type, params)
           sema_enter_function($2, $7);
           sema_enter_scope();
           for (i = 0; i < $4.count; ++i) {
-              sema_declare($4.names[i], $4.types[i], yylineno);
+              sema_declare($4.names[i], $4.types[i], yylineno);     //  Declare parameters as local variables
           }
       }
       block
@@ -208,9 +212,9 @@ function_def
           ast_add_child(params, param_list_to_ast($4));
           ast_add_child(fn, params);
           ast_add_child(fn, ast_new("ReturnType", type_name($7)));
-          ast_add_child(fn, $9);
+          ast_add_child(fn, $9);    // attach body
           $$ = fn;
-          sema_exit_scope();
+          sema_exit_scope();    // exit function scope
           sema_leave_function();
           free_param_list($4);
           free($2);
@@ -230,23 +234,24 @@ param_defs
       {
           $$ = $1;
       }
-    | param_defs COMMA param_def
+    | param_defs COMMA param_def    // recursive parameter list
       {
           int i;
-          $$ = $1;
+          $$ = $1;      // start with existing list
           for (i = 0; i < $3.count; ++i) {
               if ($$.count < MAX_PARAMS) {
-                  $$.names[$$.count] = $3.names[i];
+                  $$.names[$$.count] = $3.names[i];  // pointer
                   $$.types[$$.count] = $3.types[i];
                   $$.count++;
               } else {
                   sema_report("too many function parameters", yylineno);
-                  free($3.names[i]);
+                  free($3.names[i]);        // avoid memory leak for this parameter name
               }
           }
       }
     ;
 
+// single parameter definition, e.g. "a: int"
 param_def
     : ID COLON value_type_spec
       {
@@ -260,7 +265,7 @@ declaration
     : LET ID COLON value_type_spec SEMI
       {
           AstNode *n;
-          sema_declare($2, $4, yylineno);
+          sema_declare($2, $4, yylineno);       //  Register variable in current scope: name ($2), type ($4), at line yylineno.
           n = ast_new("VarDecl", $2);
           ast_add_child(n, ast_new("Type", type_name($4)));
           $$ = n;
@@ -270,6 +275,7 @@ declaration
       {
           AstNode *n;
           sema_declare($2, $4, yylineno);
+          // type check
           if (!sema_assignable($4, $6.type)) {
               sema_report("type mismatch in declaration initializer", yylineno);
           }
@@ -362,7 +368,7 @@ assignment
               sema_report("type mismatch in assignment", yylineno);
           }
           n = ast_new("Assign", $1);
-          ast_add_child(n, $3.node);
+          ast_add_child(n, $3.node);    //expression subtree.
           $$ = n;
           free($1);
           free_expr($3);
@@ -371,6 +377,7 @@ assignment
       {
           AstNode *n;
           Type lhs = sema_lookup($1, yylineno);
+          //    Arithmetic type check: Can lhs and expr be added.... (e.g., int + int ✓, int + text ✗)
           if (sema_arith_result(lhs, $3.type) == TYPE_ERROR) {
               sema_report("invalid operand types for +=", yylineno);
           }
@@ -439,19 +446,24 @@ read_args
     ;
 
 if_stmt
-    : IF LPAREN expr RPAREN block else_opt
+    : IF
+      {
+          $<ival>$ = yylineno;
+      }
+      LPAREN expr RPAREN block else_opt
       {
           AstNode *n = ast_new("If", NULL);
-          if ($3.type != TYPE_FLAG && $3.type != TYPE_ERROR) {
-              sema_report("if condition must be flag", yylineno);
+          // condition must be flag type ( if(x > 0) { ... } is valid, but if(x + 1) { ... } is not)
+          if ($4.type != TYPE_FLAG && $4.type != TYPE_ERROR) {
+              sema_report("if condition must be flag", $<ival>2);
           }
-          ast_add_child(n, $3.node);
-          ast_add_child(n, $5);
-          if ($6) {
-              ast_add_child(n, $6);
+          ast_add_child(n, $4.node);
+          ast_add_child(n, $6);
+          if ($7) { // else block is optional
+              ast_add_child(n, $7);
           }
           $$ = n;
-          free_expr($3);
+          free_expr($4);
       }
     ;
 
@@ -486,20 +498,20 @@ for_stmt
     : FOR ID FROM expr TO expr block
       {
           AstNode *n;
-          Type iter_t = sema_lookup($2, yylineno);
+          Type iter_t = sema_lookup($2, yylineno);  //  Lookup loop variable's declared type ($2 = identifier name)
           if (!is_numeric(iter_t)) {
               sema_report("for loop variable must be numeric", yylineno);
           }
-          if (!is_numeric($4.type) || !is_numeric($6.type)) {
+          if (!is_numeric($4.type) || !is_numeric($6.type)) {   //  Start ($4) and end ($6) values must be numeric
               sema_report("for range bounds must be numeric", yylineno);
           }
-          if (!sema_assignable(iter_t, $4.type)) {
+          if (!sema_assignable(iter_t, $4.type)) {  //  error: for i:int from 3.14 to 10
               sema_report("for start value type mismatch", yylineno);
           }
           n = ast_new("For", $2);
           ast_add_child(n, $4.node);
           ast_add_child(n, $6.node);
-          ast_add_child(n, $7);
+          ast_add_child(n, $7); // loop body
           $$ = n;
           free($2);
           free_expr($4);
@@ -510,20 +522,22 @@ for_stmt
 ladder_condition_stmt
     : LADDER_CONDITION LPAREN expr RPAREN
       {
+          //a stack cz Supports nested ladder_condition statements—each gets its own base type.
           ladder_base_type_stack[ladder_sp] = $3.type;
           ladder_sp++;
       }
       BEGIN_K ladder_cases ladder_alternate_opt END_K
       {
           AstNode *n = ast_new("LadderCondition", NULL);
-          ast_add_child(n, $3.node);
-          ast_add_child(n, $7);
+          ast_add_child(n, $3.node);    // base condition expression
+          ast_add_child(n, $7);         // attach list of 'check' cases
+          //Attach optional alternate (default) case if it exists
           if ($8) {
               ast_add_child(n, $8);
           }
           $$ = n;
           ladder_sp--;
-          free_expr($3);
+          free_expr($3);    //Free ExprValue wrapper, but keep the node since it's now part of the AST.
       }
     ;
 
@@ -546,8 +560,8 @@ ladder_case
               !(is_numeric(ladder_base_type_stack[ladder_sp - 1]) && is_numeric($2.type))) {
               sema_report("ladder_condition: incompatible case type", yylineno);
           }
-          ast_add_child(n, $2.node);
-          ast_add_child(n, $4);
+          ast_add_child(n, $2.node);    //Case value expr ($2)
+          ast_add_child(n, $4);        //Case body block ($4)
           $$ = n;
           free_expr($2);
       }
@@ -570,7 +584,7 @@ func_call
     : ID LPAREN opt_arg_values RPAREN
       {
           const FuncInfo *fn = sema_lookup_func($1, yylineno);
-          Type rt = TYPE_ERROR;
+          Type rt = TYPE_ERROR;     // default if lookup fails
           AstNode *n = ast_new("Call", $1);
           int i;
           if (fn) {
@@ -587,7 +601,7 @@ func_call
                   }
               }
           }
-          ast_add_child(n, arg_list_to_ast($3));
+          ast_add_child(n, arg_list_to_ast($3));    // Convert ArgList struct → AST nodes + attach as children to Call node
           $$ = make_expr(rt, n, NULL);
           free_arg_list($3);
           free($1);
@@ -621,6 +635,7 @@ arg_values
       }
     ;
 
+// function return type
 type_spec
     : INT_T   { $$ = TYPE_INT; }
     | DEC_T   { $$ = TYPE_DEC; }
@@ -629,7 +644,7 @@ type_spec
     | GLYPH_T { $$ = TYPE_GLYPH; }
     | VOID_T  { $$ = TYPE_VOID; }
     ;
-
+// Value Type Specifications - Excludes VOID since variables and parameters cannot be void type
 value_type_spec
     : INT_T   { $$ = TYPE_INT; }
     | DEC_T   { $$ = TYPE_DEC; }
@@ -751,7 +766,7 @@ expr
           }
           $$ = make_unary_expr("!", $2, rt);
       }
-    | MINUS expr %prec UMINUS
+    | MINUS expr %prec UMINUS       // gives unary ' - ' higher precedence than binary5
       {
           Type rt = sema_unary_minus($2.type);
           if (rt == TYPE_ERROR) {
@@ -769,12 +784,13 @@ expr
       }
     | ID
       {
-          Type t = sema_lookup($1, yylineno);
+          Type t = sema_lookup($1, yylineno);       //  Lookup variable in symbol table → get its declared type
           $$ = make_expr(t, ast_new("Identifier", $1), $1);
           free($1);
       }
     | INT_LIT
       {
+          //Convert int to string for AST storage + set type TYPE_INT
           char buf[64];
           snprintf(buf, sizeof(buf), "%d", $1);
           $$ = make_expr(TYPE_INT, ast_new("IntLiteral", buf), buf);
@@ -806,5 +822,6 @@ expr
 %%
 
 void yyerror(const char *msg) {
+    //Standard Error stream: Ensures error messages appear separately from normal program output.
     fprintf(stderr, "[parse] line %d: %s\n", yylineno, msg);
 }

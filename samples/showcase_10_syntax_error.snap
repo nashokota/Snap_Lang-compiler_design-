@@ -1,0 +1,4 @@
+module showcase_syntax begin
+  let x : int <- 1
+  say(x);
+end

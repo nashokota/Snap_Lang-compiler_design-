@@ -1,0 +1,44 @@
+Parse finished with 3 semantic error(s).
+
+=== ABSTRACT SYNTAX TREE ===
+Program(showcase_sem_func)
+  Function(add2)
+    Params
+      Param(a)
+        Type(int)
+      Param(b)
+        Type(int)
+    ReturnType(int)
+    Block
+      Return
+        BinaryOp(+)
+          Identifier(a)
+          Identifier(b)
+  VarDeclInit(v)
+    Type(int)
+    IntLiteral(0)
+  Assign(v)
+    Call(add2)
+      IntLiteral(1)
+  Assign(v)
+    Call(add2)
+      StringLiteral("x")
+      IntLiteral(2)
+  Assign(v)
+    Call(missing)
+      IntLiteral(1)
+      IntLiteral(2)
+snapc.exe : [sema] line 7: function argument count 
+mismatch
+At line:1 char:349
++ ... r ("$base.out.txt"); $output = & .\snapc.exe 
+$_.FullName 2>&1 | Out-S ...
++                                    
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([sema] line  
+   7: ... count mismatch:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[sema] line 8: function argument type mismatch
+[sema] line 9: undeclared function 'missing'
+

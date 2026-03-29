@@ -1,0 +1,28 @@
+module showcase_ladder begin
+  let code : int <- 2;
+  let level : dec <- 1.5;
+
+  ladder_condition (code) begin
+    check 1: begin
+      say("one");
+    end
+    check 2: begin
+      say("two");
+    end
+    alternate: begin
+      say("other");
+    end
+  end
+
+  ladder_condition (level) begin
+    check 1.0: begin
+      say("low");
+    end
+    check 1.5: begin
+      say("mid");
+    end
+    check 2.0: begin
+      say("high");
+    end
+  end
+end

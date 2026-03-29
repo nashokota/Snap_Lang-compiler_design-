@@ -1,0 +1,19 @@
+module showcase_flow begin
+  let i : int <- 0;
+  let total : int <- 0;
+  let done : flag <- no;
+
+  while (done == no) begin
+    i <- i + 1;
+    total += i;
+    if (i >= 4) begin
+      done <- yes;
+    end
+  end
+
+  for i from 1 to 3 begin
+    total <- total + i;
+  end
+
+  say("total", total);
+end

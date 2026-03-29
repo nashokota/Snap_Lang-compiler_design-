@@ -1,0 +1,12 @@
+module showcase_ops begin
+  let a : int <- 10;
+  let b : int <- 3;
+  let x : dec <- 2.5;
+  let ok : flag <- no;
+
+  a <- (a + b) * 2 - 1;
+  x <- x + a / b;
+  ok <- (a > b) && !(b == 0);
+
+  say("a", a, "x", x, "ok", ok);
+end

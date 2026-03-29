@@ -1,0 +1,43 @@
+Parse and semantic checks succeeded.
+
+=== ABSTRACT SYNTAX TREE ===
+Program(showcase_flow)
+  VarDeclInit(i)
+    Type(int)
+    IntLiteral(0)
+  VarDeclInit(total)
+    Type(int)
+    IntLiteral(0)
+  VarDeclInit(done)
+    Type(flag)
+    BoolLiteral(no)
+  While
+    BinaryOp(==)
+      Identifier(done)
+      BoolLiteral(no)
+    Block
+      Assign(i)
+        BinaryOp(+)
+          Identifier(i)
+          IntLiteral(1)
+      PlusAssign(total)
+        Identifier(i)
+      If
+        BinaryOp(>=)
+          Identifier(i)
+          IntLiteral(4)
+        Block
+          Assign(done)
+            BoolLiteral(yes)
+  For(i)
+    IntLiteral(1)
+    IntLiteral(3)
+    Block
+      Assign(total)
+        BinaryOp(+)
+          Identifier(total)
+          Identifier(i)
+  Say
+    StringLiteral("total")
+    Identifier(total)
+

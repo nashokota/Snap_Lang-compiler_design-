@@ -1,0 +1,44 @@
+Parse and semantic checks succeeded.
+
+=== ABSTRACT SYNTAX TREE ===
+Program(showcase_ladder)
+  VarDeclInit(code)
+    Type(int)
+    IntLiteral(2)
+  VarDeclInit(level)
+    Type(dec)
+    DecLiteral(1.5)
+  LadderCondition
+    Identifier(code)
+    Check
+      IntLiteral(1)
+      Block
+        Say
+          StringLiteral("one")
+    Check
+      IntLiteral(2)
+      Block
+        Say
+          StringLiteral("two")
+    Alternate
+      Block
+        Say
+          StringLiteral("other")
+  LadderCondition
+    Identifier(level)
+    Check
+      DecLiteral(1)
+      Block
+        Say
+          StringLiteral("low")
+    Check
+      DecLiteral(1.5)
+      Block
+        Say
+          StringLiteral("mid")
+    Check
+      DecLiteral(2)
+      Block
+        Say
+          StringLiteral("high")
+

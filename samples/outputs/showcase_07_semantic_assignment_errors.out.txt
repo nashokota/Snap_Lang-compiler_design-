@@ -1,0 +1,34 @@
+snapc.exe : [sema] line 6: type mismatch in assignment
+At line:1 char:349
++ ... r ("$base.out.txt"); $output = & .\snapc.exe 
+$_.FullName 2>&1 | Out-S ...
++                                    
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([sema] line  
+   6: ...h in assignment:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[sema] line 7: type mismatch in assignment
+Parse finished with 2 semantic error(s).
+
+=== ABSTRACT SYNTAX TREE ===
+Program(showcase_sem_assign)
+  VarDeclInit(a)
+    Type(int)
+    IntLiteral(10)
+  VarDeclInit(msg)
+    Type(text)
+    StringLiteral("oops")
+  VarDeclInit(flagv)
+    Type(flag)
+    BoolLiteral(no)
+  Assign(a)
+    Identifier(msg)
+  Assign(flagv)
+    BinaryOp(+)
+      Identifier(a)
+      IntLiteral(1)
+  Say
+    Identifier(a)
+    Identifier(flagv)
+

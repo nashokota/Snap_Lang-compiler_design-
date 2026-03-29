@@ -1,0 +1,10 @@
+module showcase_sem_func begin
+  func add2(a: int, b: int): int begin
+    return a + b;
+  end
+
+  let v : int <- 0;
+  v <- add2(1);          // wrong argument count
+  v <- add2("x", 2);    // wrong argument type
+  v <- missing(1, 2);    // undeclared function
+end

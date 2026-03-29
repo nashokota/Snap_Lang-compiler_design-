@@ -1,0 +1,12 @@
+module showcase_sem_loop begin
+  let i : text <- "i";
+  let n : int <- 1;
+
+  while (n) begin        // invalid condition type
+    n <- n + 1;
+  end
+
+  for i from 1 to 5 begin  // loop var must be numeric
+    say(i);
+  end
+end

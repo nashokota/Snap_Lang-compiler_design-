@@ -1,0 +1,14 @@
+module showcase_functions begin
+  func square(n: int): int begin
+    return n * n;
+  end
+
+  func printTag(msg: text): void begin
+    say("tag", msg);
+    return;
+  end
+
+  let value : int <- square(7);
+  printTag("ready");
+  say("value", value);
+end

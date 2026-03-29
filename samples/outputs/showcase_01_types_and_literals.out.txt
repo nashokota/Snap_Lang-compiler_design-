@@ -1,0 +1,35 @@
+Parse and semantic checks succeeded.
+
+=== ABSTRACT SYNTAX TREE ===
+Program(showcase_types)
+  VarDeclInit(i)
+    Type(int)
+    IntLiteral(42)
+  VarDeclInit(d)
+    Type(dec)
+    DecLiteral(3.1415)
+  VarDeclInit(f)
+    Type(flag)
+    BoolLiteral(yes)
+  VarDeclInit(t)
+    Type(text)
+    StringLiteral("snaplang")
+  VarDeclInit(g)
+    Type(glyph)
+    CharLiteral('Z')
+  Say
+    StringLiteral("int")
+    Identifier(i)
+  Say
+    StringLiteral("dec")
+    Identifier(d)
+  Say
+    StringLiteral("flag")
+    Identifier(f)
+  Say
+    StringLiteral("text")
+    Identifier(t)
+  Say
+    StringLiteral("glyph")
+    Identifier(g)
+

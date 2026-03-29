@@ -1,0 +1,36 @@
+Parse finished with 3 semantic error(s).
+
+=== ABSTRACT SYNTAX TREE ===
+Program(showcase_sem_loop)
+  VarDeclInit(i)
+    Type(text)
+    StringLiteral("i")
+  VarDeclInit(n)
+    Type(int)
+    IntLiteral(1)
+  While
+    Identifier(n)
+    Block
+      Assign(n)
+        BinaryOp(+)
+          Identifier(n)
+          IntLiteral(1)
+  For(i)
+    IntLiteral(1)
+    IntLiteral(5)
+    Block
+      Say
+        Identifier(i)
+snapc.exe : [sema] line 7: while condition must be flag
+At line:1 char:349
++ ... r ("$base.out.txt"); $output = & .\snapc.exe 
+$_.FullName 2>&1 | Out-S ...
++                                    
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([sema] line  
+   7: ...on must be flag:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+[sema] line 11: for loop variable must be numeric
+[sema] line 11: for start value type mismatch
+
