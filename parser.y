@@ -3,6 +3,7 @@
 %code requires {
 #include "sema.h"
 #include "snap_types.h"
+#include "ic.h"
 }
 
 %{
